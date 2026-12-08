@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulasi POV Kursi Konser ENHYPEN 'BLOOD SAGA' di JIS — 23 Jan 2027</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Fullscreen 3D Viewport -->
+      <div id="viewport-3d" aria-label="Simulasi 3D Jakarta International Stadium"></div>
+
+      <!-- HUD Overlay Layer -->
+      <div id="hud-layer">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-badge">ENHYPEN WORLD TOUR 'BLOOD SAGA' • JIS 23 JAN 2027 • 7PM</div>
+            <h1>Simulasi POV Kursi &amp; Pengalaman Hari-H Konser</h1>
+          </div>
+
+          <div id="seat-summary-pill" class="seat-pill">
+            CAT 2A/B • 2A • W102 (TIER 1) • ROW 10 • SEAT 18
+          </div>
+
+          <div class="topbar-actions">
+            <button id="btn-mode-pov" class="btn-mode active" type="button">👁️ POV dari Kursiku</button>
+            <button id="btn-mode-overview" class="btn-mode" type="button">🏟️ Denah 3D Stadion</button>
+            <button id="btn-reset-look" class="btn-secondary" type="button" title="Hadapkan pandangan lurus ke panggung">🎯 Hadap Panggung</button>
+            <button id="btn-euphoria" class="btn-euphoria" type="button" title="Animasikan suasana, pyro, laser, &amp; gelombang ENGENE Bong konser ENHYPEN">🔥 Euforia Konser</button>
+            <button id="btn-quality" class="btn-secondary" type="button" title="Pilih kualitas grafis 3D atau mode hemat perangkat">✨ Grafis Tinggi</button>
+            <button id="btn-snapshot" class="btn-accent" type="button">📸 Simpan Foto POV</button>
+          </div>
+        </header>
+
+        <div class="panels-row">
+          <!-- Left Panel: Ticket & Day-of-Concert Controls -->
+          <aside id="panel-left" class="panel panel-left">
+            <div class="panel-header">
+              <span>🎫 Sesuaikan dengan Tiket Kamu</span>
+              <button id="toggle-left" class="btn-collapse" type="button" aria-label="Sembunyikan panel kiri">−</button>
+            </div>
+
+            <div class="panel-body">
+              <div class="field-group">
+                <label for="select-category">Kategori Tiket</label>
+                <select id="select-category"></select>
+                <div id="category-subtitle" class="hint-text"></div>
+              </div>
+
+              <div class="field-group">
+                <label>Coba Cepat Posisi Populer</label>
+                <div class="chip-grid chip-grid-4">
+                  <button class="chip" data-preset="vip_a" type="button">VIP A Pit</button>
+                  <button class="chip" data-preset="cat1" type="button">CAT 1 Floor</button>
+                  <button class="chip" data-preset="cat2a" type="button">CAT 2A T1</button>
+                  <button class="chip" data-preset="cat2c" type="button">CAT 2C FOH</button>
+                  <button class="chip" data-preset="cat3" type="button">CAT 3 S106</button>
+                  <button class="chip" data-preset="cat4" type="button">CAT 4 T2</button>
+                  <button class="chip" data-preset="cat5" type="button">CAT 5 T3</button>
+                  <button class="chip" data-preset="cat7a" type="button">CAT 7A Side</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="select-section">Sektor / Area Blok</label>
+                <select id="select-section"></select>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <div class="label-row">
+                    <label id="label-row" for="input-row">Baris (Row)</label>
+                    <span id="val-row" class="val-badge">Row 10</span>
+                  </div>
+                  <div class="slider-num">
+                    <input id="range-row" type="range" min="1" max="22" value="10" />
+                    <input id="input-row" type="number" min="1" max="22" value="10" />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label id="label-seat" for="input-seat">Nomor Kursi</label>
+                    <span id="val-seat-range" class="mini-note">1–36</span>
+                  </div>
+                  <div class="slider-num">
+                    <input id="range-seat" type="range" min="1" max="36" value="18" />
+                    <input id="input-seat" type="number" min="1" max="36" value="18" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Official 2D Seatplan Minimap -->
+              <div class="field-group">
+                <div class="label-row">
+                  <label>Denah Seatplan Resmi JIS</label>
+                  <span class="mini-note">Klik blok warna</span>
+                </div>
+                <div id="minimap-container" class="minimap-box"></div>
+                <div class="legend-grid">
+                  <span><i style="background:#EE2424"></i>VIP A/B</span>
+                  <span><i style="background:#F200B8"></i>CAT 1</span>
+                  <span><i style="background:#F59E0B"></i>CAT 2</span>
+                  <span><i style="background:#0D5BD9"></i>CAT 3</span>
+                  <span><i style="background:#FDE014"></i>CAT 4</span>
+                  <span><i style="background:#18C818"></i>CAT 5</span>
+                  <span><i style="background:#7C14E6"></i>CAT 6</span>
+                  <span><i style="background:#5EC2F8"></i>CAT 7</span>
+                </div>
+              </div>
+
+              <!-- D-Day Atmosphere & Stage Moment -->
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="select-atmosphere">Suasana Hari-H</label>
+                  <select id="select-atmosphere">
+                    <option value="night">🩸 Malam Konser</option>
+                    <option value="soundcheck">🌅 Sore / Soundcheck</option>
+                    <option value="encore">🎆 Encore &amp; Pyro</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="select-formation">Posisi Member</label>
+                  <select id="select-formation">
+                    <option value="main">🎤 Main Stage</option>
+                    <option value="extended">🔥 Extended Stage</option>
+                    <option value="spread">🚶 Menyapa Sisi</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Zoom & Eye Presets -->
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="range-focal">Zoom Pandangan / Kamera HP</label>
+                  <span id="val-focal" class="val-badge">Mata Normal</span>
+                </div>
+                <div class="chip-grid chip-grid-4">
+                  <button class="chip lens-chip active" data-focal="28" type="button">👁️ Mata</button>
+                  <button class="chip lens-chip" data-focal="16" type="button">0.6x</button>
+                  <button class="chip lens-chip" data-focal="24" type="button">1x HP</button>
+                  <button class="chip lens-chip" data-focal="50" type="button">2x</button>
+                  <button class="chip lens-chip" data-focal="72" type="button">3x</button>
+                  <button class="chip lens-chip" data-focal="120" type="button">5x</button>
+                  <button class="chip lens-chip" data-focal="240" type="button">10x</button>
+                </div>
+                <input id="range-focal" type="range" min="14" max="240" value="28" />
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="range-height">Tinggi Badanmu</label>
+                  <span id="val-height" class="val-badge">165 cm</span>
+                </div>
+                <input id="range-height" type="range" min="145" max="195" value="165" />
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="select-posture">Posisimu</label>
+                  <select id="select-posture">
+                    <option value="seated">Duduk di Kursi</option>
+                    <option value="standing">Ikut Berdiri</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="select-front">Penonton Depan</label>
+                  <select id="select-front">
+                    <option value="seated">Duduk Tertib</option>
+                    <option value="standing_bong">Berdiri + ENGENE Bong</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Panel: D-Day Experience Guide -->
+          <aside id="panel-right" class="panel panel-right">
+            <div class="panel-header">
+              <span>✨ Gambaran Hari-H di Kursimu</span>
+              <button id="toggle-right" class="btn-collapse" type="button" aria-label="Sembunyikan panel kanan">−</button>
+            </div>
+
+            <div class="panel-body">
+              <!-- Virtual Ticket Card -->
+              <div class="ticket-card">
+                <div class="ticket-top">
+                  <span id="g-cat-badge" class="cat-badge">CAT 2A &amp; 2B</span>
+                  <span id="g-facing" class="facing-badge">Menghadap Timur</span>
+                </div>
+                <div id="g-price" class="ticket-price">Rp 3.250.000</div>
+                <div id="g-benefits" class="ticket-benefits">Kursi Bernomor • Tribun Bawah Dekat Panggung</div>
+              </div>
+
+              <!-- Practical Distances -->
+              <div class="guide-section">
+                <h3>📍 Perkiraan Jarak dari Kursimu</h3>
+                <div class="metric-grid">
+                  <div class="metric-card">
+                    <span class="m-label">Ke Main Stage</span>
+                    <span id="g-dist-main" class="m-value">±58 m</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="m-label">Ke Extended Stage</span>
+                    <span id="g-dist-ext" class="m-value">±49 m</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="m-label">Ke Layar LED Utama</span>
+                    <span id="g-dist-led" class="m-value">±63 m</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="m-label">Ketinggian Kursi</span>
+                    <span id="g-height-m" class="m-value">+6 m</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View Impression & Sightline Check -->
+              <div class="guide-section">
+                <h3>👀 Seperti Apa Pandangannya?</h3>
+                <p id="g-view-summary" class="guide-text">--</p>
+                <div id="g-obstruction-box" class="info-box status-clear">
+                  <strong>Delay Tower &amp; FOH:</strong>
+                  <span id="g-obstruction-note">--</span>
+                </div>
+                <div class="info-box">
+                  <strong>Penonton Depan:</strong>
+                  <span id="g-crowd-note">--</span>
+                </div>
+                <div class="info-box">
+                  <strong>Atap Retractable JIS &amp; Cuaca:</strong>
+                  <span id="g-roof-note">--</span>
+                </div>
+              </div>
+
+              <!-- JIS Entry Route -->
+              <div class="guide-section">
+                <h3>🚆 Rute Masuk JIS (23 Jan 2027)</h3>
+                <div class="route-list">
+                  <div class="route-item">
+                    <span class="route-num">1</span>
+                    <div>
+                      <strong>Transportasi ke JIS:</strong>
+                      <p id="g-jis-transport">--</p>
+                    </div>
+                  </div>
+                  <div class="route-item">
+                    <span class="route-num">2</span>
+                    <div>
+                      <strong>Ramp &amp; Concourse:</strong>
+                      <p id="g-jis-ramp">--</p>
+                    </div>
+                  </div>
+                  <div class="route-item">
+                    <span class="route-num">3</span>
+                    <div>
+                      <strong>Menuju Kursimu:</strong>
+                      <p id="g-stair-dir">--</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Practical D-Day Tips -->
+              <div class="guide-section">
+                <h3>🎒 Tips Persiapan Hari-H</h3>
+                <ul id="g-tips-list" class="tips-list"></ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Floating Live Concert Euphoria Bar -->
+      <div id="euphoria-bar" class="euphoria-bar" style="display: none;">
+        <span class="euphoria-live-pill"><i class="live-dot"></i>LIVE</span>
+        <button class="euphoria-chip active" data-euphoria-phase="opening" type="button">🩸 Opening</button>
+        <button class="euphoria-chip" data-euphoria-phase="chorus" type="button">🔥 Chorus Pyro</button>
+        <button class="euphoria-chip" data-euphoria-phase="ocean" type="button">🌊 Fan Project</button>
+        <button class="euphoria-chip" data-euphoria-phase="encore" type="button">🎊 Encore</button>
+        <button id="btn-euphoria-audio" class="euphoria-audio-btn" type="button">🔇 Suara Stadion</button>
+      </div>
+
+      <div class="bottom-hint">
+        <span>🖱️ Seret layar untuk menoleh 360° • Scroll untuk Zoom HP • Klik blok warna pada denah kiri untuk pindah kategori</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
