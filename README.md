@@ -3,7 +3,6 @@
 Aplikasi web simulasi sudut pandang (Point of View / POV) kursi 3D untuk konser **ENHYPEN WORLD TOUR 'BLOOD SAGA' di Jakarta International Stadium (JIS)** pada **23 Januari 2027**. Aplikasi ini dirancang untuk membantu calon penonton memperkirakan jarak pandang, sudut menghadap ke panggung utama maupun extended stage, ketinggian tribun, serta potensi halangan pandangan secara interaktif langsung melalui browser.
 
 **Demo Production (Vercel):** https://jis-enhypen-pov.vercel.app  
-*(Catatan: akses tautan dapat meminta login akun Vercel apabila Vercel Deployment Protection diaktifkan pada pengaturan proyek.)*
 
 ---
 
