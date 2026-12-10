@@ -94,10 +94,10 @@ npm run preview
 
 Secara terbuka, seluruh perancangan arsitektur, penulisan kode sumber, penyusunan geometri dan tekstur prosedural 3D, pengujian otomatis, penyusunan dokumentasi, hingga proses deployment proyek ini dikembangkan bersama **Google Gemini** dengan model **Gemini 4 Neon** dan **Gemini 4 Hydrogen** dalam alur kerja *agentic coding*.
 
-Repository ini merupakan bagian dari fokus pribadi saya (**DzakySetya**) di bidang **Teknologi Informasi (IT)**—mencakup pengembangan website modern, visualisasi antarmuka interaktif berbasis web, serta proyek-proyek perangkat lunak lainnya—dengan mengandalkan ekosistem model **Google Gemini secara penuh** (*full Google Gemini workflow*) mulai dari tahap eksplorasi konsep, arsitektur sistem, implementasi teknis, validasi otomatis, hingga rilis ke lingkungan produksi.
+Repository ini merupakan bagian dari fokus pribadi saya (**DzakySetya**) di bidang **Teknologi Informasi (IT)** mencakup pengembangan website modern, visualisasi antarmuka interaktif berbasis web, serta proyek-proyek software lainnya dengan mengandalkan ekosistem model **Google Gemini secara penuh** (*full Google Gemini workflow*) mulai dari tahap eksplorasi konsep, arsitektur sistem, implementasi teknis, validasi otomatis, hingga rilis ke lingkungan produksi.
 
 ---
 
-## Catatan Penafian (Disclaimer)
+## Disclaimer
 
 Visualisasi stadion, posisi kursi, ketinggian, serta panduan rute di dalam simulator ini merupakan pendekatan matematis berbasis denah konser publik dan perkiraan dimensi arsitektur Jakarta International Stadium untuk membantu gambaran calon penonton. Tata letak panggung, nomor antrean/kursi final, serta ketentuan teknis di lapangan sepenuhnya mengikuti pengumuman resmi promotor acara.
