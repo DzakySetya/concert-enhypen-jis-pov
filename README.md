@@ -1,6 +1,6 @@
 # Simulasi POV Kursi Konser ENHYPEN 'BLOOD SAGA' — Jakarta International Stadium (JIS)
 
-Aplikasi web simulasi sudut pandang (Point of View / POV) kursi 3D untuk konser **ENHYPEN WORLD TOUR 'BLOOD SAGA' di Jakarta International Stadium (JIS)** pada **23 Januari 2027**. Aplikasi ini dirancang untuk membantu calon penonton memperkirakan jarak pandang, sudut menghadap ke panggung utama maupun extended stage, ketinggian tribun, serta potensi halangan pandangan secara interaktif langsung melalui browser.
+Aplikasi web simulasi sudut pandang kursi (*Point of View* / POV) berbasis 3D untuk konser **ENHYPEN WORLD TOUR 'BLOOD SAGA' di Jakarta International Stadium (JIS)** pada **23 Januari 2027**. Aplikasi ini dirancang untuk membantu calon penonton memperkirakan jarak pandang, sudut menghadap ke panggung utama maupun *extended stage*, ketinggian tribun, serta potensi halangan pandangan secara interaktif langsung melalui browser.
 
 **Demo Production (Vercel):** https://jis-enhypen-pov.vercel.app  
 
@@ -13,15 +13,15 @@ Aplikasi web simulasi sudut pandang (Point of View / POV) kursi 3D untuk konser 
 - **Pemetaan 9 Kategori Tiket & 32 Sektor JIS**  
   Mencakup seluruh kategori area konser (`VIP A & B`, `CAT 1`, `CAT 2A & 2B`, `CAT 2C`, `CAT 3`, `CAT 4`, `CAT 5`, `CAT 6A & 6B`, dan `CAT 7A & 7B`) pada lantai lapangan (*standing* dan *floor seating*) serta tribun 3 tingkat (Tier 1, Tier 2, dan Tier 3) beserta minimap 2D interaktif.
 - **Kalibrasi Tinggi Badan, Postur, & Kerumunan Realistis**  
-  Mendukung penyesuaian tinggi badan pengguna (`145–195 cm`), pilihan postur duduk/berdiri, kondisi penonton depan, serta variasi acak tinggi badan dan tampilan penonton sekitar agar estimasi garis pandang lebih mendekati situasi lapangan.
+  Mendukung penyesuaian tinggi badan pengguna (`145–195 cm`), pilihan postur duduk/berdiri, kondisi penonton depan, serta variasi alami tinggi badan penonton sekitar (`150–178 cm`) dan warna pakaian agar estimasi garis pandang lebih mendekati situasi lapangan.
 - **Simulasi Lensa Kamera Ponsel & Jarak Real-Time**  
   Preset zoom dari `Mata Normal (28mm)` hingga zoom ponsel (`0.6x`, `1x`, `2x`, `3x`, `5x`, dan `10x`) disertai kalkulasi jarak ke Main Stage, Extended Stage, Layar LED Utama, dan elevasi kursi.
 - **Deteksi Potensi Halangan Pandangan & Panduan Hari-H**  
   Mengevaluasi garis pandang terhadap 4 titik Delay Tower, struktur FOH (*Front of House*), sudut samping ekstrem, informasi atap *retractable* JIS, serta rute akses menuju stadion (TransJakarta, KRL, ramp, dan gate).
 - **Mode Euforia Konser & Audio Stadion Prosedural**  
-  Animasi 4 fase pertunjukan (`Opening`, `Chorus Pyro`, `Fan Project`, dan `Encore`) lengkap dengan efek pencahayaan, kembang api panggung, konfeti, gelombang lightstick, serta sintesis suara kerumunan stadion melalui Web Audio API tanpa aset audio eksternal.
-- **Ringan Tanpa Aset Eksternal**  
-  Seluruh model panggung, kursi tribun, kursi lipat lantai, penonton 3D, tekstur LED, dan audio disusun secara prosedural dengan `InstancedMesh` dan Canvas texture sehingga tidak bergantung pada unduhan model 3D maupun file media eksternal.
+  Animasi 4 fase pertunjukan (`Opening`, `Chorus Pyro`, `Fan Project`, dan `Encore`) lengkap dengan efek tata cahaya, laser panggung, semburan api pyro, kembang api, konfeti, gelombang lightstick (ENGENE Bong), serta sintesis suara kerumunan stadion melalui Web Audio API tanpa aset audio eksternal.
+- **Ringan Tanpa Aset Eksternal & Ekspor Snapshot**  
+  Seluruh model panggung, kursi tribun, kursi lipat lantai, penonton 3D, tekstur LED, dan audio disusun secara prosedural dengan `InstancedMesh` dan Canvas texture, disertai mode hemat grafis serta tombol simpan tangkapan POV ke berkas PNG.
 
 ---
 
@@ -62,7 +62,7 @@ concert-enhypen-jis-pov/
 ## Menjalankan Proyek Secara Lokal
 
 ### Prasyarat
-- Node.js versi terbaru yang mendukung `--experimental-strip-types` (Node.js v22.6+ / v24+ direkomendasikan)
+- Node.js (v22.6+ direkomendasikan; mendukung `--experimental-strip-types` untuk eksekusi tes TypeScript)
 - npm
 
 ### Instalasi dan Perintah
@@ -92,7 +92,7 @@ npm run preview
 
 ## Transparansi Pengembangan AI & Fokus Teknologi
 
-Secara terbuka, seluruh perancangan, penulisan kode, penyusunan geometri 3D, pengujian, hingga proses deployment proyek ini dikembangkan dengan memanfaatkan **Google Gemini** menggunakan model **Gemini 4 Neon** dan **Gemini 4 Hydrogen** di dalam alur kerja *agentic coding*.
+Secara terbuka, seluruh perancangan arsitektur, penulisan kode sumber, penyusunan geometri dan tekstur prosedural 3D, pengujian otomatis, penyusunan dokumentasi, hingga proses deployment proyek ini dikembangkan bersama **Google Gemini** dengan model **Gemini 4 Neon** dan **Gemini 4 Hydrogen** dalam alur kerja *agentic coding*.
 
 Repository ini merupakan bagian dari fokus pribadi saya (**DzakySetya**) di bidang **Teknologi Informasi (IT)**—mencakup pengembangan website modern, visualisasi antarmuka interaktif berbasis web, serta proyek-proyek perangkat lunak lainnya—dengan mengandalkan ekosistem model **Google Gemini secara penuh** (*full Google Gemini workflow*) mulai dari tahap eksplorasi konsep, arsitektur sistem, implementasi teknis, validasi otomatis, hingga rilis ke lingkungan produksi.
 
