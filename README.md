@@ -3,6 +3,8 @@
 Simulator 3D berbasis browser buat ngecek perkiraan sudut pandang dari tiap kursi di Jakarta International Stadium (JIS) untuk konser **ENHYPEN WORLD TOUR 'BLOOD SAGA'** (23 Januari 2027). Dibuat supaya calon penonton punya gambaran kasar soal jarak ke panggung, ketinggian tribun, sampai potensi ketutupan FOH atau delay tower sebelum pilih *section*.
 
 **Live Demo:** https://jis-enhypen-pov.vercel.app
+<img width="1278" height="668" alt="image" src="https://github.com/user-attachments/assets/58e3acfc-91e0-4f53-93c7-716f9d695e50" />
+
 
 ## Fitur yang Bisa Dicoba
 
@@ -60,7 +62,7 @@ concert-enhypen-jis-pov/
 
 ## Catatan Pengembangan
 
-Proyek ini saya bangun dengan alur *agentic coding* menggunakan ekosistem **Google Gemini** (Gemini 4 Neon & Gemini 4 Hydrogen)—mulai dari desain arsitektur, kode prosedural 3D, unit test, sampai deployment ke Vercel. Ini bagian dari eksplorasi pribadi saya di pengembangan web modern dan visualisasi interaktif berbasis *full Google Gemini workflow*.
+Proyek ini saya bangun dengan alur *agentic coding* menggunakan ekosistem **Google Gemini** (Gemini 4 Neon & Gemini 4 Hydrogen). Mulai dari desain arsitektur, kode prosedural 3D, unit test, sampai deployment ke Vercel. Hal merupakan bagian dari eksplorasi pribadi saya di pembuatan web modern dan visualisasi interaktif dengan basis *full Google Gemini workflow*.
 
 ## Disclaimer
 
