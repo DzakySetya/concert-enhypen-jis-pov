@@ -1,4 +1,4 @@
-# Simulasi POV Kursi JIS — ENHYPEN 'BLOOD SAGA'
+# Simulasi POV Kursi JIS  ENHYPEN 'BLOOD SAGA'
 
 Simulator 3D berbasis browser buat ngecek perkiraan sudut pandang dari tiap kursi di Jakarta International Stadium (JIS) untuk konser **ENHYPEN WORLD TOUR 'BLOOD SAGA'** (23 Januari 2027). Dibuat supaya calon penonton punya gambaran kasar soal jarak ke panggung, ketinggian tribun, sampai potensi ketutupan FOH atau delay tower sebelum pilih *section*.
 
